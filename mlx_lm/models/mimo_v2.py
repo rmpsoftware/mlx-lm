@@ -7,12 +7,16 @@ import mlx.core as mx
 import mlx.nn as nn
 from mlx.nn.layers.distributed import shard_inplace, shard_linear, sum_gradients
 
-from .activations import swiglu
-from .base import BaseModelArgs, create_attention_mask, scaled_dot_product_attention
-from .cache import KVCache, RotatingKVCache
-from .pipeline import PipelineMixin
-from .rope_utils import initialize_rope
-from .switch_layers import SwitchGLU
+from mlx_lm.layers.attention import (
+    create_attention_mask,
+    scaled_dot_product_attention,
+)
+from mlx_lm.layers.common import swiglu
+from mlx_lm.layers.distributed import PipelineMixin
+from mlx_lm.layers.moe import SwitchGLU
+from mlx_lm.layers.rope import initialize_rope
+from mlx_lm.models.base import BaseModelArgs
+from mlx_lm.models.cache import KVCache, RotatingKVCache
 
 
 @dataclass
